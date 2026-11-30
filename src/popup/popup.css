@@ -15,6 +15,8 @@ button, input { font: inherit; }
 .icon-button { border: 0; background: transparent; padding: 7px; cursor: pointer; font-size: 19px; border-radius: 8px; }
 .icon-button:hover { background: #e9eef6; }
 h1 { margin: 0; font-size: 17px; }
+.compatibility-notice { display: grid; gap: 4px; margin-bottom: 13px; padding: 10px 11px; border: 1px solid #cfe2ff; border-radius: 8px; color: #28466a; background: #eef6ff; font-size: 11px; line-height: 1.45; }
+.compatibility-notice strong { font-size: 12px; }
 form > label { display: block; margin: 14px 0 6px; color: #34425b; font-size: 12px; font-weight: 650; }
 .secret-field, .phone-row { display: flex; gap: 7px; }
 input { width: 100%; min-width: 0; border: 1px solid #d5dce7; border-radius: 8px; background: #fff; padding: 10px 11px; outline: none; }

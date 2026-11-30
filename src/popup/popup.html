@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ফ্রি অটো ফিল</title>
+    <title>Free Auto Job Fill</title>
     <link rel="stylesheet" href="./popup.css" />
   </head>
   <body>
     <main class="popup">
       <header class="topbar">
         <div>
-          <div class="brand">ফ্রি অটো ফিল</div>
+          <div class="brand">Free Auto Job Fill</div>
           <div class="subtitle">Private autofill, powered by your Supabase</div>
         </div>
         <button id="settings-toggle" class="icon-button" type="button" aria-label="Settings" title="Settings">⚙️</button>
@@ -37,6 +37,10 @@
       </section>
 
       <section id="main-view" hidden>
+        <aside class="compatibility-notice" role="note">
+          <strong>Supported websites</strong>
+          <span>Designed for Teletalk and supported Bangladesh government job application forms. Other websites may not be compatible.</span>
+        </aside>
         <form id="fill-form">
           <label for="phone">Phone number</label>
           <div class="phone-row">

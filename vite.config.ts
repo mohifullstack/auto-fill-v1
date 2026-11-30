@@ -8,10 +8,10 @@ function extensionManifest(): Plugin {
     async closeBundle() {
       const manifest = {
         manifest_version: 3,
-        name: "ফ্রি অটো ফিল",
+        name: "Free Auto Job Fill",
         version: "1.0.0",
         description:
-          "ফ্রি অটো ফিল v1 - আপনার নিজস্ব Supabase ডাটাবেজ ভিত্তিক প্রাইভেট অটোফিল এক্সটেনশন",
+          "Private autofill for Teletalk and supported Bangladesh government job application forms, powered by your own Supabase database.",
         permissions: ["storage", "activeTab", "scripting"],
         host_permissions: ["<all_urls>"],
         action: { default_popup: "src/popup/popup.html" },

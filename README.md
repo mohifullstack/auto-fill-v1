@@ -1,6 +1,6 @@
-# ফ্রি অটো ফিল (Free Auto Fill v1)
+# Free Auto Job Fill
 
-A Manifest V3 Chrome extension that connects directly to your own Supabase project. It has no custom backend, user account, or application-level record cap. Records are stored in Supabase; only the project URL and anon key are stored in `chrome.storage.local`.
+A Manifest V3 Chrome extension designed for Teletalk and supported Bangladesh government job application forms. Other websites may not be compatible. It connects directly to your own Supabase project, with no custom backend, user account, or application-level record cap. Records are stored in Supabase; only the project URL and anon key are stored in `chrome.storage.local`.
 
 ## Supabase setup
 
