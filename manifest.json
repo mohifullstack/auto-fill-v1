@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "ফ্রি অটো ফিল",
+  "version": "1.0.0",
+  "description": "ফ্রি অটো ফিল v1 - আপনার নিজস্ব Supabase ডাটাবেজ ভিত্তিক প্রাইভেট অটোফিল এক্সটেনশন",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "src/popup/popup.html"
+  },
+  "options_page": "src/edit/edit.html",
+  "background": {
+    "service_worker": "src/background/background.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/content.ts"],
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ফ্রি অটো ফিল</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="topbar">
+        <div>
+          <div class="brand">ফ্রি অটো ফিল</div>
+          <div class="subtitle">Private autofill, powered by your Supabase</div>
+        </div>
+        <button id="settings-toggle" class="icon-button" type="button" aria-label="Settings" title="Settings">⚙️</button>
+      </header>
+
+      <section id="settings-view" hidden>
+        <h1>Connect your database</h1>
+        <p class="hint">Your records stay in your own Supabase project.</p>
+        <form id="settings-form">
+          <label for="supabase-url">Supabase Project URL</label>
+          <div class="secret-field">
+            <input id="supabase-url" type="password" placeholder="https://your-project.supabase.co" autocomplete="off" required />
+            <button type="button" class="eye-toggle" data-target="supabase-url" aria-label="Show URL">👁️</button>
+          </div>
+          <label for="supabase-key">Supabase Anon Key</label>
+          <div class="secret-field">
+            <input id="supabase-key" type="password" placeholder="Paste your anon key" autocomplete="off" required />
+            <button type="button" class="eye-toggle" data-target="supabase-key" aria-label="Show anon key">👁️</button>
+          </div>
+          <button class="primary" type="submit">Save &amp; Test Connection</button>
+          <button id="disconnect" class="secondary danger" type="button" hidden>Disconnect / Clear Credentials</button>
+          <div id="settings-status" class="status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section id="main-view" hidden>
+        <form id="fill-form">
+          <label for="phone">Phone number</label>
+          <div class="phone-row">
+            <input id="phone" type="tel" placeholder="Enter saved phone number" autocomplete="tel" required />
+            <button class="primary fill-button" type="submit">Fill</button>
+          </div>
+        </form>
+        <div id="fill-status" class="status" role="status" aria-live="polite"></div>
+        <div class="actions">
+          <button id="add-record" class="secondary" type="button">＋ Add New Data</button>
+          <button id="edit-records" class="secondary" type="button">Edit Page</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Auto Fill — Data Manager</title>
+    <script type="module" crossorigin src="/src/edit/edit.js"></script>
+    <link rel="modulepreload" crossorigin href="/chunks/supabaseClient-CQIn9298.js">
+    <link rel="stylesheet" crossorigin href="/assets/edit-BmQ7AK3M.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#" aria-label="Free Auto Fill home">ফ্রি অটো ফিল <span>Data Manager</span></a>
+      <button id="settings-toggle" class="button secondary" type="button">⚙️ Database settings</button>
+    </header>
+
+    <main class="layout">
+      <section id="settings-panel" class="panel settings-panel" hidden>
+        <div class="section-heading">
+          <div><h1>Supabase connection</h1><p>Your records are stored in your own database.</p></div>
+          <button id="settings-close" class="button secondary" type="button">Close</button>
+        </div>
+        <form id="settings-form" class="settings-grid">
+          <div class="field">
+            <label for="supabase-url">Supabase Project URL</label>
+            <div class="secret-field"><input id="supabase-url" type="password" placeholder="https://your-project.supabase.co" autocomplete="off" required /><button class="eye-toggle" data-target="supabase-url" type="button" aria-label="Show URL">👁️</button></div>
+          </div>
+          <div class="field">
+            <label for="supabase-key">Supabase Anon Key</label>
+            <div class="secret-field"><input id="supabase-key" type="password" placeholder="Paste your anon key" autocomplete="off" required /><button class="eye-toggle" data-target="supabase-key" type="button" aria-label="Show anon key">👁️</button></div>
+          </div>
+          <div class="settings-actions">
+            <button class="button primary" type="submit">Save &amp; Test Connection</button>
+            <button id="disconnect" class="button danger" type="button">Disconnect / Clear Credentials</button>
+          </div>
+          <div id="settings-status" class="status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="panel form-panel" id="record-editor">
+        <div class="section-heading">
+          <div><h1 id="form-title">Add a record</h1><p>Save personal details directly to your Supabase table.</p></div>
+          <button id="cancel-edit" class="button secondary" type="button" hidden>Cancel edit</button>
+        </div>
+        <form id="record-form">
+          <details class="json-import">
+            <summary>Import a JSON record</summary>
+            <p>Paste a complete profile JSON object. Profile fields and any existing custom data will be preserved.</p>
+            <textarea id="json-record" rows="6" placeholder='{"mobile":"01XXXXXXXXX","name":"Full name","dob":"2000-01-31"}' aria-label="JSON record to import"></textarea>
+            <button id="import-json" class="button secondary" type="button">Load JSON into form</button>
+          </details>
+          <div id="field-sections"></div>
+          <div class="form-footer">
+            <div id="record-status" class="status" role="status" aria-live="polite"></div>
+            <button id="export-json" class="button secondary" type="button">Export JSON</button>
+            <button id="save-record" class="button primary" type="submit">Save record</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel records-panel">
+        <div class="section-heading records-heading">
+          <div><h1>Saved records</h1><p id="record-count">Loading records…</p></div>
+          <input id="search" class="search" type="search" placeholder="Search phone or name…" aria-label="Search phone or name" />
+        </div>
+        <div id="records-list" class="records-list" aria-live="polite"></div>
+      </section>
+    </main>
+  </body>
+</html>

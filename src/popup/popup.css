@@ -1,0 +1,36 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f7f9fc;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; width: 360px; min-height: 220px; background: #f7f9fc; }
+button, input { font: inherit; }
+.popup { padding: 18px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.brand { color: #153b72; font-weight: 800; font-size: 19px; }
+.subtitle, .hint { color: #69758a; font-size: 12px; margin-top: 3px; }
+.icon-button { border: 0; background: transparent; padding: 7px; cursor: pointer; font-size: 19px; border-radius: 8px; }
+.icon-button:hover { background: #e9eef6; }
+h1 { margin: 0; font-size: 17px; }
+form > label { display: block; margin: 14px 0 6px; color: #34425b; font-size: 12px; font-weight: 650; }
+.secret-field, .phone-row { display: flex; gap: 7px; }
+input { width: 100%; min-width: 0; border: 1px solid #d5dce7; border-radius: 8px; background: #fff; padding: 10px 11px; outline: none; }
+input:focus { border-color: #3478d4; box-shadow: 0 0 0 3px #3478d41c; }
+.eye-toggle { flex: 0 0 39px; border: 1px solid #d5dce7; border-radius: 8px; background: #fff; cursor: pointer; }
+.primary, .secondary { border-radius: 8px; padding: 10px 12px; cursor: pointer; font-weight: 650; }
+.primary { width: 100%; color: #fff; background: #1769c2; border: 1px solid #1769c2; margin-top: 13px; }
+.primary:hover { background: #1059a8; }
+.fill-button { width: auto; min-width: 74px; margin: 0; }
+.secondary { color: #30425d; background: #fff; border: 1px solid #d5dce7; }
+.secondary:hover { background: #f0f4f9; }
+.danger { color: #a42b32; width: 100%; margin-top: 8px; }
+.actions { display: flex; gap: 8px; margin-top: 17px; }
+.actions button { flex: 1; }
+.status { min-height: 18px; margin-top: 9px; font-size: 12px; line-height: 1.45; }
+.status.success { color: #13834b; }
+.status.error { color: #b42332; }
+.status.warning { color: #9a6200; }
+[hidden] { display: none !important; }
