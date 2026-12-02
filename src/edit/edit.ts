@@ -6,6 +6,7 @@ import {
 } from "../types/record";
 import {
   deleteRecord,
+  findById,
   getCredentials,
   listRecords,
   saveRecord,
@@ -294,7 +295,7 @@ function toFieldString(value: unknown): string {
   return typeof value === "object" ? JSON.stringify(value) : String(value);
 }
 
-function importJsonRecord(): void {
+async function importJsonRecord(): Promise<void> {
   let parsed: unknown;
   try {
     parsed = JSON.parse(
@@ -310,11 +311,10 @@ function importJsonRecord(): void {
   const source = parsed as Record<string, unknown>;
   editorForm.reset();
   currentCustomFields = {};
-  editingId =
-    typeof source.id === "number" ||
-    (typeof source.id === "string" && source.id.trim())
-      ? source.id
-      : undefined;
+  editingId = undefined;
+  document.querySelector<HTMLElement>("#form-title")!.textContent = "Add a record";
+  document.querySelector<HTMLButtonElement>("#save-record")!.textContent = "Save Record";
+  document.querySelector<HTMLButtonElement>("#cancel-edit")!.hidden = true;
   const sourceValues = new Map(
     Object.entries(source).map(([key, value]) => [key.toLocaleLowerCase(), value]),
   );
@@ -348,10 +348,23 @@ function importJsonRecord(): void {
   currentCustomFields = custom;
   updatePermanentAddress(false);
   updateSpouseField();
+
+  const importedId = typeof source.id === "number" && Number.isSafeInteger(source.id)
+    ? source.id
+    : typeof source.id === "string" && /^-?\d+$/.test(source.id.trim())
+      ? source.id.trim()
+      : undefined;
+  if (importedId !== undefined) {
+    const credentials = await getCredentials();
+    if (credentials) {
+      editingId = (await findById(credentials, importedId))?.id;
+    }
+  }
+
   document.querySelector<HTMLElement>("#form-title")!.textContent =
     editingId === undefined ? "Add a record" : "Edit record";
   document.querySelector<HTMLButtonElement>("#save-record")!.textContent =
-    editingId === undefined ? "Save record" : "Update record";
+    editingId === undefined ? "Save Record" : "Update Record";
   document.querySelector<HTMLButtonElement>("#cancel-edit")!.hidden =
     editingId === undefined;
   showStatus(recordStatus, "JSON loaded. Review the fields, then save the record.");
@@ -374,7 +387,7 @@ function resetForm(): void {
   currentCustomFields = {};
   editingId = undefined;
   document.querySelector<HTMLElement>("#form-title")!.textContent = "Add a record";
-  document.querySelector<HTMLButtonElement>("#save-record")!.textContent = "Save record";
+  document.querySelector<HTMLButtonElement>("#save-record")!.textContent = "Save Record";
   document.querySelector<HTMLButtonElement>("#cancel-edit")!.hidden = true;
   updatePermanentAddress(false);
   updateSpouseField();
@@ -385,7 +398,7 @@ function startEditing(record: AutofillRecord): void {
   editorForm.reset();
   populateForm(record);
   document.querySelector<HTMLElement>("#form-title")!.textContent = "Edit record";
-  document.querySelector<HTMLButtonElement>("#save-record")!.textContent = "Update record";
+  document.querySelector<HTMLButtonElement>("#save-record")!.textContent = "Update Record";
   document.querySelector<HTMLButtonElement>("#cancel-edit")!.hidden = false;
   document.querySelector("#record-editor")!.scrollIntoView({ behavior: "smooth" });
 }
@@ -498,15 +511,32 @@ editorForm.addEventListener("submit", (event) => {
   event.preventDefault();
   void (async () => {
     const data = collectRecord();
+    const mobile = data.mobile?.trim();
+    if (!mobile) {
+      showStatus(recordStatus, "Mobile is required to save a record.", "error");
+      return;
+    }
+    data.mobile = mobile;
     try {
       data.dob = data.dob || null;
-      await saveRecord(await credentialsRequired(), {
+      const result = await saveRecord(await credentialsRequired(), {
         ...data,
         ...(editingId !== undefined ? { id: editingId } : {}),
       });
-      showStatus(recordStatus, editingId === undefined ? "Record saved." : "Record updated.");
+      const successMessage = result === "updated"
+        ? "Record updated successfully!"
+        : "New record saved successfully!";
+      showStatus(recordStatus, successMessage);
       resetForm();
-      await loadRecords();
+      try {
+        await loadRecords();
+      } catch (error) {
+        showStatus(
+          recordStatus,
+          `${successMessage} The saved-record list could not be refreshed: ${error instanceof Error ? error.message : "Unknown error."}`,
+          "warning",
+        );
+      }
     } catch (error) {
       showStatus(recordStatus, error instanceof Error ? error.message : "Could not save record.", "error");
     }
@@ -514,11 +544,9 @@ editorForm.addEventListener("submit", (event) => {
 });
 
 document.querySelector<HTMLButtonElement>("#import-json")!.addEventListener("click", () => {
-  try {
-    importJsonRecord();
-  } catch (error) {
+  void importJsonRecord().catch((error: unknown) => {
     showStatus(recordStatus, error instanceof Error ? error.message : "Could not import JSON.", "error");
-  }
+  });
 });
 document.querySelector<HTMLButtonElement>("#export-json")!.addEventListener("click", exportJsonRecord);
 document.querySelector<HTMLButtonElement>("#cancel-edit")!.addEventListener("click", resetForm);
