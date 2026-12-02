@@ -1,7 +1,7 @@
 https://drive.google.com/file/d/16exF-UGkZtFAF5OsO8UnibKxEiQ_3h6v/view?usp=sharing
 
-https://uhjihjrjfcoycikzklqt.supabase.co => url
-sb_publishable_J1ALZQy73oocZxDTbxGmSA_7msP5MIs => key
+https://uhjihjrjfcoycikzklqt.supabase.co <= url </br>
+sb_publishable_J1ALZQy73oocZxDTbxGmSA_7msP5MIs <= key
 
 # Free Auto Fill v1
 
