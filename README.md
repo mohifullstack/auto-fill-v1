@@ -1,5 +1,8 @@
 https://drive.google.com/file/d/15WyCh-OWQauylsc36SGHNuBP7X9tBFiB/view?usp=sharing 
 
+https://tnlqnukojhobocrapgtt.supabase.co
+sb_publishable_hWQL0aQB3CbTc4ojR6xiyQ_q0tdYpPZ
+
 # Free Auto Fill v1
 
 Free Auto Fill v1 is a free, open-source, **100% serverless** Chrome extension for saving personal and education details in your own Supabase project and reusing them on supported job application forms. It has no application login or sign-up requirement; you do need your own Supabase project.
